@@ -2,6 +2,7 @@ from django.db import models
 from django.utils import timezone
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator
+from decimal import Decimal
 
 class SoftDeleteQuerySet(models.QuerySet):
     def delete(self):
@@ -59,8 +60,8 @@ class Conta(BaseModel):
     saldo_inicial = models.DecimalField(
         max_digits=12,
         decimal_places=2,
-        default=0,
-        validators=[MinValueValidator(0)]
+        default=Decimal('0'),
+        validators=[MinValueValidator(Decimal('0'))]
     )
     usuario = models.ForeignKey(
         User,
@@ -103,7 +104,7 @@ class Lancamento(BaseModel):
     valor = models.DecimalField(
         max_digits=12,
         decimal_places=2,
-        validators=[MinValueValidator(0.01)]
+        validators=[MinValueValidator(Decimal('0.01'))]
     )
     tipo = models.CharField(
         max_length=20,
@@ -136,13 +137,13 @@ class MetaFinanceira(BaseModel):
     valor_objetivo = models.DecimalField(
         max_digits=12,
         decimal_places=2,
-        validators=[MinValueValidator(0.01)]
+        validators=[MinValueValidator(Decimal('0.01'))]
     )
     valor_atual = models.DecimalField(
         max_digits=12,
         decimal_places=2,
-        default=0,
-        validators=[MinValueValidator(0)]
+        default=Decimal('0'),
+        validators=[MinValueValidator(Decimal('0'))]
     )
     prazo = models.DateField(null=True, blank=True)
     usuario = models.ForeignKey(

@@ -98,7 +98,7 @@ class LancamentoSerializer(serializers.ModelSerializer):
 
         return dados
 
-    class MetaFinanceiraSerializer(serializers.ModelSerializer):
+class MetaFinanceiraSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = MetaFinanceira

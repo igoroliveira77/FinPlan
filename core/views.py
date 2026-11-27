@@ -1,5 +1,10 @@
 
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_page
+from django.views.decorators.vary import vary_on_headers
+
 from rest_framework import viewsets
+
 from .models import Conta, Categoria, Lancamento, MetaFinanceira
 from .serializers import (
     ContaSerializer,
@@ -9,6 +14,18 @@ from .serializers import (
 )
 
 
+def aplicar_cache(viewset):
+    viewset.list = method_decorator(
+        cache_page(60 * 5)
+    )(
+        method_decorator(
+            vary_on_headers('Authorization')
+        )(viewset.list)
+    )
+    return viewset
+
+
+@aplicar_cache
 class ContaViewSet(viewsets.ModelViewSet):
     serializer_class = ContaSerializer
 
@@ -22,6 +39,7 @@ class ContaViewSet(viewsets.ModelViewSet):
         serializer.save(usuario=self.request.user)
 
 
+@aplicar_cache
 class CategoriaViewSet(viewsets.ModelViewSet):
     serializer_class = CategoriaSerializer
 
@@ -35,6 +53,7 @@ class CategoriaViewSet(viewsets.ModelViewSet):
         serializer.save(usuario=self.request.user)
 
 
+@aplicar_cache
 class LancamentoViewSet(viewsets.ModelViewSet):
     serializer_class = LancamentoSerializer
 
@@ -48,6 +67,7 @@ class LancamentoViewSet(viewsets.ModelViewSet):
         serializer.save(usuario=self.request.user)
 
 
+@aplicar_cache
 class MetaFinanceiraViewSet(viewsets.ModelViewSet):
     serializer_class = MetaFinanceiraSerializer
 

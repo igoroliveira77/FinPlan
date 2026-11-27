@@ -28,6 +28,7 @@ def aplicar_cache(viewset):
 @aplicar_cache
 class ContaViewSet(viewsets.ModelViewSet):
     serializer_class = ContaSerializer
+    search_fields = ['nome', 'tipo']
 
     def get_queryset(self):
         if getattr(self, 'swagger_fake_view', False):
@@ -42,6 +43,7 @@ class ContaViewSet(viewsets.ModelViewSet):
 @aplicar_cache
 class CategoriaViewSet(viewsets.ModelViewSet):
     serializer_class = CategoriaSerializer
+    search_fields = ['nome', 'tipo']
 
     def get_queryset(self):
         if getattr(self, 'swagger_fake_view', False):
@@ -56,6 +58,12 @@ class CategoriaViewSet(viewsets.ModelViewSet):
 @aplicar_cache
 class LancamentoViewSet(viewsets.ModelViewSet):
     serializer_class = LancamentoSerializer
+    search_fields = [
+    'descricao',
+    'tipo',
+    'categoria__nome',
+    'conta__nome'
+    ]
 
     def get_queryset(self):
         if getattr(self, 'swagger_fake_view', False):
@@ -70,6 +78,7 @@ class LancamentoViewSet(viewsets.ModelViewSet):
 @aplicar_cache
 class MetaFinanceiraViewSet(viewsets.ModelViewSet):
     serializer_class = MetaFinanceiraSerializer
+    search_fields = ['nome', 'descricao']
 
     def get_queryset(self):
         if getattr(self, 'swagger_fake_view', False):
